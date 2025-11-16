@@ -2,11 +2,8 @@ package org.app.expensetracker.Controllers;
 
 
 import org.app.expensetracker.DTOs.ExpenseRequest;
-import org.app.expensetracker.models.Category;
 import org.app.expensetracker.models.Expense;
 import org.app.expensetracker.models.User;
-import org.app.expensetracker.repositories.ExpenseRepository;
-import org.app.expensetracker.services.CategoryService;
 import org.app.expensetracker.services.ExpenseService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,12 +17,9 @@ import java.util.List;
 public class ExpenseController {
 
     private final ExpenseService expenseService;
-    private final CategoryService categoryService;
 
-    public ExpenseController(ExpenseService expenseService,
-                             CategoryService categoryService) {
+    public ExpenseController(ExpenseService expenseService) {
         this.expenseService = expenseService;
-        this.categoryService = categoryService;
     }
 
     @GetMapping
@@ -37,15 +31,9 @@ public class ExpenseController {
     public ResponseEntity<Expense> createExpense(@RequestBody ExpenseRequest expenseRequest,
                                                 @AuthenticationPrincipal User user) {
 
-        // Get and set information from DTO
-        Expense expense = new Expense();
-        expense.setTitle(expenseRequest.title());
-        expense.setAmount(expenseRequest.amount());
-        expense.setUser(user);
 
-        expense.setCategory(categoryService.getCategoryById(expenseRequest.categoryId()));
 
-        Expense savedExpense = expenseService.saveExpense(expense);
+        Expense savedExpense = expenseService.createExpense(expenseRequest, user);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedExpense);
 
     }
