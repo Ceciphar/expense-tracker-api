@@ -22,6 +22,7 @@ public class ExpenseService {
     }
 
     public Expense saveExpense(Expense expense) {
+
         return expenseRepository.save(expense);
     }
 }
